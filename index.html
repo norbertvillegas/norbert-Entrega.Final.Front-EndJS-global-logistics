@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 
 <html lang="es">
 
@@ -13,8 +13,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet"> 
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
 
+  <meta name="description" content="Norbert Global Logistics. Catálogo de servicios de transporte terrestre, aéreo, marítimo, distribución y última milla.">
+  <meta name="robots" content="index, follow">
 </head>
 
 <body>
@@ -48,6 +51,7 @@
           <li><a href="#resenas">Reseñas</a></li>
 
           <li><a href="#contacto">Contacto</a></li>
+          <li><a href="#carrito">Carrito (<span id="contador-carrito" aria-live="polite">0</span>)</a></li>
 
         </ul>
 
@@ -97,98 +101,31 @@
         Soluciones integradas para mover mercadería con tiempos definidos, seguimiento
         y coordinación en cada etapa del recorrido internacional.
       </p>
-      <div class="servicios__lista">
-        <article class="servicio-card">
-          <div class="servicio-card__imagen servicio-card__imagen--foto">
-            <img
-              src="img/transporte-terrestre-norbert-v2.png"
-              alt="Camión de carga Norbert Global Logistics en autopista"
-              width="640"
-              height="360"
-            >
-          </div>
-          <div class="servicio-card__cuerpo">
-            <h3 class="servicio-card__titulo">Transporte terrestre</h3>
-            <p class="servicio-card__descripcion">
-              Rutas regionales y transfronterizas con flota coordinada para carga
-              general y proyectos que exigen puntualidad en tierra.
-            </p>
-          </div>
-        </article>
-        <article class="servicio-card">
-          <div class="servicio-card__imagen servicio-card__imagen--foto">
-            <img
-              src="img/carga-aerea-norbert-v2.png"
-              alt="Avión carguero Norbert Global Logistics en aeropuerto"
-              width="640"
-              height="360"
-            >
-          </div>
-          <div class="servicio-card__cuerpo">
-            <h3 class="servicio-card__titulo">Carga aérea</h3>
-            <p class="servicio-card__descripcion">
-              Conexiones ágiles para envíos urgentes o de alto valor, con enlaces
-              a los principales hubs aéreos del mundo.
-            </p>
-          </div>
-        </article>
-        <article class="servicio-card">
-          <div class="servicio-card__imagen servicio-card__imagen--foto">
-            <img
-              src="img/carga-maritima-norbert.png"
-              alt="Buque portacontenedores Norbert Global Logistics en operación portuaria"
-              width="640"
-              height="360"
-            >
-          </div>
-          <div class="servicio-card__cuerpo">
-            <h3 class="servicio-card__titulo">Carga marítima</h3>
-            <p class="servicio-card__descripcion">
-              FCL y LCL con gestión portuaria y documentación alineada a operaciones
-              de importación y exportación a gran escala.
-            </p>
-          </div>
-        </article>
-        <article class="servicio-card">
-          <div class="servicio-card__imagen servicio-card__imagen--foto">
-            <img
-              src="img/distribucion-norbert-v3.png"
-              alt="Operación de carga en centro logístico con camión Norbert"
-              width="640"
-              height="360"
-            >
-          </div>
-          <div class="servicio-card__cuerpo">
-            <h3 class="servicio-card__titulo">Distribución</h3>
-            <p class="servicio-card__descripcion">
-              Consolidación, cross-docking y entrega programada para abastecer redes
-              comerciales e industriales con flujos estables.
-            </p>
-          </div>
-        </article>
-        <article class="servicio-card">
-          <div class="servicio-card__imagen servicio-card__imagen--foto">
-            <img
-              src="img/ultima-milla-norbert.png"
-              alt="Van Norbert Global Logistics en ruta hacia destino urbano"
-              width="640"
-              height="360"
-            >
-          </div>
-          <div class="servicio-card__cuerpo">
-            <h3 class="servicio-card__titulo">Última milla</h3>
-            <p class="servicio-card__descripcion">
-              Entrega final al destinatario con ventanas horarias acordadas y
-              comunicación clara hasta el cierre del pedido.
-            </p>
-          </div>
-        </article>
+      <div class="servicios__lista" id="lista-servicios" aria-live="polite">
+        <p>Cargando servicios...</p>
       </div>
       </div>
     </section>
 
 
 
+        <section id="carrito" class="seccion seccion--carrito">
+      <div class="carrito__contenedor">
+        <h2>Carrito de servicios</h2>
+        <p>Revisá los servicios seleccionados antes de confirmar tu solicitud.</p>
+
+        <div id="lista-carrito"></div>
+
+        <div class="carrito__resumen">
+          <p>Total: <strong id="total-carrito">USD 0</strong></p>
+          <button type="button" id="finalizar-compra" class="btn btn-primary">
+            Confirmar contratación
+          </button>
+        </div>
+
+        <p id="mensaje-carrito" role="status"></p>
+      </div>
+    </section>
     <section id="cobertura" class="seccion seccion--cobertura">
       <div class="cobertura__contenedor">
         <header class="cobertura__encabezado">
@@ -533,7 +470,8 @@
   </footer>
 
   <script src="js/script.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/api-products.js" defer></script>
 </body>
 
 </html>
-

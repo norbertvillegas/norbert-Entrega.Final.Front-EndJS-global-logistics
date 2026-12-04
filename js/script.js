@@ -125,3 +125,23 @@
   indiceInicio = 0;
   refrescar();
 })();
+
+const formulario = document.querySelector(".contacto__formulario");
+
+formulario.addEventListener("submit", function (evento) {
+  const nombre = document.getElementById("contacto-nombre").value.trim();
+  const email = document.getElementById("contacto-email").value.trim();
+  const mensaje = document.getElementById("contacto-mensaje").value.trim();
+  const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!nombre || !email || !mensaje) {
+    evento.preventDefault();
+    alert("Completá todos los campos obligatorios.");
+    return;
+  }
+
+  if (!formatoEmail.test(email)) {
+    evento.preventDefault();
+    alert("Ingresá un correo electrónico válido.");
+  }
+});

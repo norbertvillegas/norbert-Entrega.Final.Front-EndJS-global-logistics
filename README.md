@@ -50,3 +50,7 @@ El carrito simula una contratación sin realizar pagos reales.
 ## Autor
 
 Norbert Villegas
+
+## Demo
+
+https://norbertvillegas.github.io/norbert-Entrega.Final.Front-EndJS-global-logistics/
